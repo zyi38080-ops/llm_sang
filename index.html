@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能对话助手 - AI Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 智能对话助手</h1>
+            <p class="subtitle">基于阿里云百炼 Qwen3.6-Plus 模型</p>
+        </header>
+
+        <div class="api-key-section" id="apiKeySection">
+            <div class="info-box">
+                <h3>📝 使用说明</h3>
+                <ul>
+                    <li>本应用支持多轮连续对话，AI 会记住上下文</li>
+                    <li>已配置演示 API Key，可直接使用</li>
+                    <li>如需使用自己的 Key，请输入后点击"开始对话"</li>
+                    <li>获取 API Key：登录<a href="https://bailian.console.aliyun.com/" target="_blank">阿里云百炼控制台</a></li>
+                </ul>
+            </div>
+            <div class="input-group">
+                <input type="password" id="apiKeyInput" placeholder="请输入您的 API Key" />
+                <button id="saveKeyBtn" class="btn-primary">开始对话</button>
+            </div>
+        </div>
+
+        <div class="chat-container" id="chatContainer" style="display: none;">
+            <div class="chat-header">
+                <span class="status-indicator">● 已连接</span>
+                <button id="clearChatBtn" class="btn-secondary">清空对话</button>
+                <button id="changeKeyBtn" class="btn-secondary">更换密钥</button>
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+            <div class="input-area">
+                <textarea id="userInput" placeholder="输入您的问题..." rows="3"></textarea>
+                <button id="sendBtn" class="btn-primary">发送</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <span>AI 正在思考中...</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
